@@ -1,0 +1,329 @@
+/* Reset cơ bản */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+body { background-color: #f4f6f9; display: flex; overflow-x: hidden; }
+
+/* ================= 1. SIDEBAR (MENU TRÁI) ================= */
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background-color: #2b3643; 
+    position: fixed;
+    top: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    z-index: 1000;
+}
+.sidebar-menu {
+    list-style: none;
+    padding: 0; /* Xóa khoảng trống bên trái của thẻ UL */
+    margin: 0;  /* Xóa khoảng trống dư thừa */
+    padding-top: 10px;
+    flex: 1; 
+}
+.sidebar-menu li {
+    margin: 0; padding: 0;
+}
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px; /* Chỉnh độ dày của nút bấm */
+    color: #b4bcc8;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s;
+    border-left: 4px solid transparent; /* Tạo viền tàng hình để không bị giật layout */
+}
+.sidebar-logo {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    background-color: #364150; /* Đậm hơn một chút */
+    border-bottom: 1px solid #232c36;
+}
+.sidebar-menu {
+    list-style: none;
+    padding-top: 15px;
+    flex: 1; /* Đẩy nút Xem Website xuống đáy */
+}
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #b4bcc8;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s;
+}
+.sidebar-menu li a i {
+    width: 25px;
+    font-size: 16px;
+}
+/* Hiệu ứng khi đang ở trang đó (Active) sát lề */
+.sidebar-menu li a:hover, .sidebar-menu li a.active {
+    background-color: #1e90ff; 
+    color: #fff;
+    border-left: 4px solid #ffffff; /* Sọc trắng sát lề trái giống mẫu */
+}
+.sidebar-footer { padding: 15px; }
+.btn-view-web {
+    display: block; width: 100%; text-align: center;
+    background-color: #e74c3c; color: #fff; text-decoration: none;
+    padding: 10px; border-radius: 4px; font-weight: bold; transition: 0.3s;
+}
+.btn-view-web:hover { background-color: #c0392b; color: white;}
+
+/* ================= 2. MAIN CONTENT (NỘI DUNG PHẢI) ================= */
+.main-wrapper {
+    margin-left: 250px; /* Chừa chỗ cho Sidebar */
+    width: calc(100% - 250px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ================= 3. TOPBAR (THANH NGANG TRÊN) ================= */
+.topbar {
+    height: 60px;
+    background-color: #3498db; /* Màu xanh biển nhạt */
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+.topbar-title { font-size: 16px; font-weight: 500; }
+.topbar-user { font-size: 14px; }
+
+/* ================= 4. CONTENT AREA (VÙNG ĐỔ DỮ LIỆU) ================= */
+.content-area { padding: 25px; flex: 1; }
+/* ================= 5. GIAO DIỆN SƠ ĐỒ BÀN ĂN (MÀU ĐẬM) ================= */
+.table-card {
+    background: #fff;
+    border-radius: 20px;
+    border: 3px solid transparent; /* Tăng độ dày viền */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+.table-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+}
+
+/* TRẠNG THÁI: TRỐNG (MÀU XANH LÁ ĐẬM) */
+.table-empty { 
+    border-color: #28a745; 
+    background-color: #f0fdf4; 
+}
+.table-empty .table-icon-circle { 
+    background: #28a745; 
+    color: #ffffff; 
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+}
+
+/* TRẠNG THÁI: CÓ KHÁCH (MÀU ĐỎ ĐẬM) */
+.table-occupied { 
+    border-color: #dc3545; 
+    background-color: #fff1f2; 
+}
+.table-occupied .table-icon-circle { 
+    background: #dc3545; 
+    color: #ffffff; 
+    box-shadow: 0 4px 10px rgba(220, 53, 69, 0.3);
+}
+
+/* TRẠNG THÁI: ĐÃ ĐẶT (MÀU VÀNG/CAM ĐẬM) */
+.table-booked { 
+    border-color: #ffc107; 
+    background-color: #fffbeb; 
+}
+.table-booked .table-icon-circle { 
+    background: #ffc107; 
+    color: #212529; 
+    box-shadow: 0 4px 10px rgba(255, 193, 7, 0.3);
+}
+
+/* Các thành phần phụ trợ */
+.table-icon-circle {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+}
+.dot { height: 12px; width: 12px; border-radius: 50%; display: inline-block; }
+.pointer { cursor: pointer; }
+.shadow-xs { box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+/* ================= CSS CHO TRANG THỰC ĐƠN ================= */
+.food-card { 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+}
+.food-card:hover { 
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important; 
+}
+.btn-add-cart:hover { 
+    background-color: #ffc107; 
+    color: #000 !important; 
+}
+.list-group-item.active { 
+    background-color: #f8f9fa !important; 
+    color: #ffc107 !important; 
+    border-left: 4px solid #ffc107 !important; 
+}
+
+.table-card { background: #fff; border-radius: 16px; border: 2px solid transparent; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.table-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.table-empty { border-color: #28a745; background-color: #f0fdf4; }
+.table-empty .table-icon-circle { width: 60px; height: 60px; background: #28a745; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.table-occupied { border-color: #dc3545; background-color: #fff1f2; }
+.table-occupied .table-icon-circle { width: 60px; height: 60px; background: #dc3545; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.table-booked { border-color: #ffc107; background-color: #fffbeb; }
+.table-booked .table-icon-circle { width: 60px; height: 60px; background: #ffc107; color: #212529; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.hover-danger:hover { color: #dc3545 !important; cursor: pointer; }
+
+/* Đặt bàn */
+.table-card { background: #fff; border-radius: 16px; border: 2px solid transparent; transition: all 0.3s; }
+.table-card:hover { transform: translateY(-8px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+.table-empty { border-color: #28a745; background-color: #f0fdf4; }
+.table-empty .table-icon-circle { width: 60px; height: 60px; background: #28a745; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.table-occupied { border-color: #dc3545; background-color: #fff1f2; }
+.table-occupied .table-icon-circle { width: 60px; height: 60px; background: #dc3545; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.table-booked { border-color: #ffc107; background-color: #fffbeb; }
+.table-booked .table-icon-circle { width: 60px; height: 60px; background: #ffc107; color: #212529; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.hover-danger:hover { color: #dc3545 !important; }
+/* ========================================================
+   THANH CUỘN CHO MENU SIDEBAR (TRỊ BỆNH QUÁ NHIỀU TÍNH NĂNG)
+   ======================================================== */
+
+/* Ép thanh menu ở giữa phải có thanh cuộn và giới hạn chiều cao */
+.sidebar-menu {
+    overflow-y: auto; /* Bật thanh cuộn dọc */
+    overflow-x: hidden; /* Giấu thanh cuộn ngang */
+    height: calc(100vh - 220px); /* Chiều cao tổng trừ đi khoảng trống của Logo và Footer. Boss có thể tăng/giảm số 220px này cho vừa vặn */
+    margin-bottom: 0;
+}
+
+/* Tùy chỉnh nhan sắc cho thanh cuộn (Nhỏ, mỏng, tinh tế) */
+.sidebar-menu::-webkit-scrollbar {
+    width: 4px; /* Thanh cuộn siêu mỏng */
+}
+
+.sidebar-menu::-webkit-scrollbar-track {
+    background: transparent; /* Nền trong suốt để không bị phô */
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2); /* Màu xám mờ tiệp với nền tối */
+    border-radius: 10px; /* Bo góc tròn trịa */
+}
+
+.sidebar-menu::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.4); /* Sáng lên một chút khi rê chuột vào */
+}
+.nav-pills .nav-link { color: #495057; border: 2px solid transparent; transition: all 0.3s; }
+.nav-pills .nav-link.active { background-color: #ffc107; color: #000; border-color: #ffc107; box-shadow: 0 4px 10px rgba(255,193,7,0.3); }
+.table-card { background: #fff; border-radius: 16px; border: 2px solid transparent; transition: all 0.3s; }
+.table-empty { border-color: #28a745; }
+.table-occupied { border-color: #dc3545; }
+.table-booked { border-color: #ffc107; }
+
+/* ========================================================================== */
+/* RESPONSIVE: CHUYỂN SIDEBAR THÀNH OFFCANVAS (NÚT 3 GẠCH) TRÊN MOBILE        */
+/* ========================================================================== */
+
+/* Mặc định nút 3 gạch bị ẩn trên PC */
+.btn-mobile-menu { display: none; }
+
+/* KHI CHẠY TRÊN MÀN HÌNH ĐIỆN THOẠI/IPAD (Nhỏ hơn 991px) */
+@media (max-width: 991px) {
+    
+    /* 1. Ép nội dung chính bung full 100%, không chừa lề cho sidebar nữa */
+    .main-wrapper { 
+        margin-left: 0 !important; 
+        width: 100% !important; 
+    }
+    
+    /* 2. ẨN HOÀN TOÀN cái Sidebar cố định trên máy tính đi */
+    .sidebar.desktop-only { 
+        display: none !important; 
+    }
+    
+    /* 3. HIỆN NÚT 3 GẠCH trên thanh Topbar */
+    .btn-mobile-menu { 
+        display: inline-block; 
+        cursor: pointer; 
+        color: #fff; 
+        font-size: 1.5rem; 
+        margin-right: 15px; 
+    }
+    
+    /* 4. Tinh chỉnh lại Topbar cho gọn */
+    .topbar { 
+        padding: 0 15px; 
+        justify-content: flex-start; 
+    }
+    .topbar-title { 
+        flex-grow: 1; 
+        font-size: 1rem; 
+    }
+    .topbar-user { 
+        font-size: 0.85rem; 
+    }
+
+    /* 5. Tối ưu vùng hiển thị nội dung trên điện thoại */
+    .content-area { padding: 15px 10px !important; }
+}
+
+/* --- GIAO DIỆN OFFCANVAS DÀNH CHO MENU ĐIỆN THOẠI (NẰM DỌC CHUẨN XỊN) --- */
+.mobile-sidebar-offcanvas { 
+    background-color: #2b3643 !important; 
+    color: #fff; 
+    width: 280px !important; 
+}
+.mobile-sidebar-offcanvas .offcanvas-header { 
+    background-color: #364150; 
+    border-bottom: 1px solid #232c36; 
+}
+.mobile-sidebar-offcanvas .btn-close { 
+    filter: invert(1) grayscale(100%) brightness(200%); /* Làm nút X màu trắng */
+}
+
+/* Ép các thẻ li bên trong Offcanvas phải NẰM DỌC y như máy tính */
+.mobile-sidebar-offcanvas .sidebar-menu {
+    display: flex !important;
+    flex-direction: column !important; /* Bắt buộc xếp dọc từ trên xuống */
+    padding-top: 15px !important;
+}
+.mobile-sidebar-offcanvas .sidebar-menu li {
+    width: 100%;
+}
+.mobile-sidebar-offcanvas .sidebar-menu li a {
+    display: flex !important;
+    align-items: center !important;
+    padding: 12px 20px !important;
+    color: #b4bcc8 !important;
+    text-decoration: none !important;
+    font-size: 15px !important;
+    border-left: 4px solid transparent !important;
+    border-bottom: none !important; /* Xóa cái viền chân cũ đi */
+}
+.mobile-sidebar-offcanvas .sidebar-menu li a i {
+    width: 25px;
+    font-size: 16px;
+    margin-bottom: 0 !important; /* Fix lỗi canh giữa icon cũ */
+}
+.mobile-sidebar-offcanvas .sidebar-menu li a:hover, 
+.mobile-sidebar-offcanvas .sidebar-menu li a.active {
+    background-color: #1e90ff !important;
+    color: #fff !important;
+    border-left: 4px solid #fff !important;
+}

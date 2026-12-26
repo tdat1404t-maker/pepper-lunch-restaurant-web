@@ -1,0 +1,98 @@
+========================================================================
+    HƯỚNG DẪN CẤU HÌNH VÀ CHẤM ĐỒ ÁN WEBSITE NHÀ HÀNG PEPPER LUNCH
+========================================================================
+
+THÔNG TIN SINH VIÊN THỰC HIỆN:
+- Họ và tên: Nguyễn Trọng Đạt
+- Mã số sinh viên (MSSV): 1240110009
+- Tên dự án: Website Nhà Hàng Pepper Lunch
+- Kiến trúc phát triển: Chuẩn MVC (Model - View - Controller) bằng PHP & MySQL
+
+Chào thầy/cô! Tài liệu này được biên soạn chi tiết từng bước một, sử dụng thuật ngữ
+đơn giản để ngay cả người không có chuyên môn kỹ thuật cũng có thể dễ dàng tự cài đặt,
+khởi chạy và kiểm thử toàn bộ chức năng của dự án website này.
+
+------------------------------------------------------------------------
+PHẦN 1: CHUẨN BỊ VÀ SAO CHÉP MÃ NGUỒN (SOURCE CODE)
+------------------------------------------------------------------------
+Bước 1: Tải và cài đặt phần mềm XAMPP trên máy tính (nếu máy thầy/cô chưa có).
+Bước 2: Giải nén tệp tin đồ án được giao. Thầy/cô sẽ nhận được một thư mục tổng 
+        chứa toàn bộ mã nguồn website tên là "pepper".
+Bước 3: Sao chép (Copy) nguyên thư mục dự án đó.
+Bước 4: Truy cập vào ổ đĩa C trên máy tính theo đường dẫn: 
+        C:\xampp\htdocs\
+Bước 5: Dán (Paste) thư mục dự án vào đây. 
+        Đường dẫn chính xác sau khi dán sẽ là: C:\xampp\htdocs\pepper\
+
+------------------------------------------------------------------------
+PHẦN 2: KHỞI ĐỘNG MÁY CHỦ ẢO VÀ CẤU HÌNH CƠ SỞ DỮ LIỆU (DATABASE)
+------------------------------------------------------------------------
+Thầy/cô vui lòng thực hiện chính xác các thao tác click chuột dưới đây:
+
+Bước 1: Kích hoạt máy chủ XAMPP
+   - Mở phần mềm "XAMPP Control Panel" trên máy tính lên.
+   - Nhấn vào nút [Start] ở 2 dòng "Apache" và "MySQL".
+   - Khi cả 2 dòng chuyển sang nền màu xanh lá cây nghĩa là máy chủ đã khởi động.
+
+Bước 2: Tạo Cơ sở dữ liệu (Database) mới
+   - Mở trình duyệt web (Chrome, Edge).
+   - Gõ vào thanh địa chỉ đường link: http://localhost/phpmyadmin/
+   - Nhìn danh mục bên trái, nhấn chữ "New" (hoặc "Mới").
+   - Tại ô trống "Database name", gõ chính xác chữ (viết thường): pepper
+   - Nhấn nút [Create] (hoặc [Tạo]).
+
+Bước 3: Nạp (Import) dữ liệu mẫu vào hệ thống
+   - Nhấn chọn vào tên database "pepper" vừa tạo ở cột bên trái.
+   - Nhìn lên thanh công cụ phía trên cùng, chọn tab "Import" (hoặc "Nhập").
+   - Bấm nút [Choose File] (hoặc [Chọn tệp]).
+   - Tìm đến file cơ sở dữ liệu theo đường dẫn: C:\xampp\htdocs\pepper\Database\pepper.sql
+   - Cuộn xuống dưới cùng, bấm nút [Import] (hoặc [Thực hiện]).
+   - Màn hình hiện thông báo màu xanh lá cây là dữ liệu đã được nạp thành công.
+
+------------------------------------------------------------------------
+PHẦN 3: HƯỚNG DẪN TRUY CẬP WEBSITE VÀ ĐĂNG NHẬP QUẢN TRỊ (ADMIN)
+------------------------------------------------------------------------
+Bước 1: Xem giao diện Khách hàng (Frontend)
+   - Mở tab mới trên trình duyệt web, gõ đường dẫn:
+     http://localhost/pepper/public/index.php
+   - Thầy/cô có thể trải nghiệm các tính năng: Quay vòng quay may mắn, Săn Flash Sale 
+     đếm ngược thời gian thực, Giỏ hàng thông minh và Đặt bàn trước.
+
+Bước 2: Đăng nhập quyền Quản lý cấp cao (Admin)
+   - Tại trang chủ, bấm vào nút [Đăng Nhập] màu vàng góc phải trên cùng.
+   - Điền thông tin tài khoản Admin tối cao:
+     + Tài khoản: admin
+     + Mật khẩu: 123456
+   - Bấm [VÀO BẾP NGAY].
+
+Bước 3: Truy cập Trang quản trị (Dashboard)
+   - Sau khi đăng nhập thành công, thầy/cô nhìn lên thanh Menu góc phải trên cùng.
+   - Bấm vào nút Đỏ rực "🖥️ Vào Trang Quản Trị". Hệ thống sẽ đưa thầy/cô vào khu vực Backend.
+
+------------------------------------------------------------------------
+PHẦN 4: NHỮNG TÍNH NĂNG NỔI BẬT NHẤT KÍNH MỜI THẦY/CÔ TRẢI NGHIỆM
+------------------------------------------------------------------------
+Đồ án không chỉ là một website cơ bản mà được thiết kế như một phần mềm vận hành (SaaS):
+
+1. Màn hình Bếp (KDS) & Chuông báo: Thầy/cô hãy thử dùng điện thoại đặt 1 đơn hàng ngoài trang chủ. 
+   Đúng 5s sau, màn hình Quản lý đơn hàng của Admin sẽ đổ chuông "Ting Ting" và tự tải đơn mới. Đơn hàng được chia rõ 2 cột: Tại Quán / Mang về.
+2. Sơ đồ bàn thông minh: Khi khách đặt bàn hoặc đặt món ăn tại quán, sơ đồ bàn ăn sẽ 
+   tự động lật màu (Xanh: Trống -> Vàng: Đã đặt -> Đỏ: Đang có khách). Khi đơn hoàn thành, bàn tự động dọn dẹp về màu Xanh.
+3. Flash Sale & Voucher: Khách quay trúng thưởng, hệ thống tự lưu Voucher vào giỏ hàng. 
+   Đồng hồ Flash Sale đếm ngược thời gian thực, tự động gạch giá gốc. Tính toán hóa đơn 
+   bóc tách rõ ràng tiền Tạm tính, Tiền VIP, Tiền Voucher.
+4. In Báo cáo chốt ca A4: Tại trang Báo cáo cuối ca, thầy/cô bấm nút [In Báo Cáo A4]. 
+   Hệ thống dùng CSS Print tự động ẩn các thanh menu thừa, dàn trang hóa đơn đen trắng 
+   cực kỳ chuyên nghiệp để nộp kế toán.
+
+------------------------------------------------------------------------
+PHẦN 5: CẤU TRÚC THƯ MỤC SOURCE CODE THEO CHUẨN MVC
+------------------------------------------------------------------------
+- /public/: Chứa các file giao diện Khách hàng (index.php, menu.php...) và thư mục CSS, JS.
+- /view/admin/: Phân hệ Quản trị viên (Dashboard, Quản lý Món, Bàn, Khuyến mãi...).
+- /public/uploads/: Nơi tự động lưu trữ hình ảnh món ăn, banner, tin tức tải lên từ Admin.
+- /config/database.php: Cấu hình kết nối Cơ sở dữ liệu và xử lý múi giờ hệ thống.
+
+=====================================================================================
+ Kính chúc Thầy/Cô có một buổi trải nghiệm hệ thống thuận lợi! Xin chân thành cảm ơn!
+=====================================================================================
